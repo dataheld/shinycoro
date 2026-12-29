@@ -25,7 +25,7 @@
         function = "hello";
       };
       nullkomma.r.pkgdown.brand.enable = true;
-      # Adopts the Worker deployed before cloudflare_worker; drop after one deploy.
+      # Adopts the Worker that is already deployed; drop after one deploy.
       perSystem.terranix.terranixConfigurations.deploy.modules = [
         {
           import = [

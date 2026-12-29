@@ -8,7 +8,7 @@ examples <- rlang::set_names(1:n_of_ex, letters[1:n_of_ex])
 #' @export
 hello <- function() {
   future::plan(future::multicore, workers = length(examples))
-  # jarl-ignore undesirable_function: must outlive this call, for the running app
+  # jarl-ignore undesirable_function: must outlive this call, for the app
   options(shiny.reactlog = TRUE)
   shiny::shinyApp(
     hello_ui(),
