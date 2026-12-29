@@ -1,15 +1,19 @@
-<!-- nullkomma:agents:start -->
 ## nullkomma
 
 This project's development environment comes from [nullkomma](https://github.com/dataheld/nullkomma).
-Run commands inside its dev shell:
-`direnv exec . <command>`, or `nix develop --command <command>` without direnv.
+Run commands inside its dev shell: `nix develop --command <command>`.
+Don't rely on `direnv exec`:
+direnv blocks each new Git worktree until the user allows it.
 `nk` lists the project's workflows;
-`nk <name> [args]` runs one.
-Agents can also use them as MCP tools, from `.mcp.json`.
-Both run in the working tree;
-under `process-compose up`, tasks that rerun on changes may run in a copy,
-named in their logs.
+`nk <name> [args]` runs one in the working tree.
+Under `process-compose up`, tasks that rerun on changes may run in a temporary copy.
+
+Workflows that serve until stopped, such as previews,
+also start their prerequisites.
+Run them in the background,
+read the logs of each process with `process-compose process logs <name>`,
+and stop them with `process-compose down`.
+Each working tree has its own process-compose server.
 
 Check your work locally, from fastest to strictest:
 
@@ -20,6 +24,8 @@ Check your work locally, from fastest to strictest:
    `nk flake-check` runs all checks sandboxed, as CI does,
    and sees only files that Git tracks: `git add` new files first.
 
-Skills for nullkomma itself are in `.agents/skills/nk-*`;
-if they are missing, run `nk generate-files`.
-<!-- nullkomma:agents:end -->
+Skills for nullkomma itself are in `.agents/skills/nk-*`.
+Entering the dev shell links the version that this checkout locks,
+so enter it before you read one, and read the `SKILL.md` there.
+A skill of the same name that your harness lists can be another version:
+in a Git worktree, some harnesses load skills from the main checkout.
