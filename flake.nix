@@ -25,6 +25,5 @@
         function = "hello";
       };
       nullkomma.r.pkgdown.brand.enable = true;
-      nullkomma.r.hashes.rdtools = "sha256-8BQ/3Vdl1vndn4BNdoHfjo4TP4ioBWv3Y1bZu22ej70=";
     };
 }
