@@ -14,7 +14,7 @@
     inputs:
     inputs.nullkomma.lib.mkFlake { inherit inputs; } {
       nullkomma.brand = inputs.maxheld;
-      nullkomma.cloudflare = {
+      nullkomma.cloudflareSite = {
         enable = true;
         domain = "maxheld.de";
         name = "shinycoro";
@@ -25,5 +25,16 @@
         function = "hello";
       };
       nullkomma.r.pkgdown.brand.enable = true;
+      # Adopts the Worker deployed before cloudflare_worker; drop after one deploy.
+      perSystem.terranix.terranixConfigurations.deploy.modules = [
+        {
+          import = [
+            {
+              to = "cloudflare_worker.site";
+              id = "\${var.account_id}/shinycoro";
+            }
+          ];
+        }
+      ];
     };
 }
