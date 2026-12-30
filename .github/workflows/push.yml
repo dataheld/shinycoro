@@ -1,4 +1,3 @@
-# nullkomma:github:start
 name: CI
 on:
   pull_request:
@@ -13,4 +12,3 @@ jobs:
     permissions:
       contents: read
       id-token: write
-# nullkomma:github:end

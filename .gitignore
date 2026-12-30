@@ -1,4 +1,3 @@
-# nullkomma:git:start
 *.Rcheck/
 .RData
 .Rhistory
@@ -13,9 +12,30 @@ result-*
 /.nullkomma/gcroots/
 .playwright-mcp/
 /.Rprofile
+/.agents/skills/nk-audit-output
+/.agents/skills/nk-r-design
+/.agents/skills/nk-r-package-development
+/.agents/skills/nk-upgrade
+/.agents/skills/r-cli
+/.agents/skills/r-cran-extrachecks
+/.agents/skills/r-cran-status
+/.agents/skills/r-lifecycle
+/.agents/skills/r-mirai
+/.agents/skills/r-testthat
+/.agents/skills/r-tidyverse-style
+/.claude/skills/nk-audit-output
+/.claude/skills/nk-r-design
+/.claude/skills/nk-r-package-development
+/.claude/skills/nk-upgrade
+/.claude/skills/r-cli
+/.claude/skills/r-cran-extrachecks
+/.claude/skills/r-cran-status
+/.claude/skills/r-lifecycle
+/.claude/skills/r-mirai
+/.claude/skills/r-testthat
+/.claude/skills/r-tidyverse-style
 /.mcp.json
 /.nvim.lua
 /.vscode/extensions.json
 /.vscode/mcp.json
 /.vscode/settings.json
-# nullkomma:git:end

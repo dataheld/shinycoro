@@ -8,6 +8,7 @@ examples <- rlang::set_names(1:n_of_ex, letters[1:n_of_ex])
 #' @export
 hello <- function() {
   future::plan(future::multicore, workers = length(examples))
+  # jarl-ignore undesirable_function: must outlive this call, for the app
   options(shiny.reactlog = TRUE)
   shiny::shinyApp(
     hello_ui(),
@@ -404,7 +405,7 @@ other_task_server <- function(id) {
       output$time_2_erupt <- shiny::renderText({
         x <- datasets::faithful$waiting
         paste(
-          stats::quantile(x, probs = seq(0, 1, by = .1))[input$decile],
+          stats::quantile(x, probs = seq(0, 1, by = 0.1))[input$decile],
           "Years"
         )
       })
